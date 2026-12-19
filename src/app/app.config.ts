@@ -19,6 +19,6 @@ export const appConfig: ApplicationConfig = {
       provideStorage(() => getStorage()),
       provideMessaging(() => getMessaging())
     ),
-    provideRouter(routes)
+    provideRouter(routes), provideFirebaseApp(() => initializeApp({"projectId":"codelab-tutorial-a7aff","appId":"1:509321859824:web:38b614be79187a899a2835","storageBucket":"codelab-tutorial-a7aff.firebasestorage.app","apiKey":"AIzaSyDoVtXw8SQdbzgVPZlj2WDN2r_DwjSqAmI","authDomain":"codelab-tutorial-a7aff.firebaseapp.com","messagingSenderId":"509321859824","measurementId":"G-LSRRLCJM1V","projectNumber":"509321859824","version":"2"})), provideAuth(() => getAuth()), provideFirestore(() => getFirestore()), provideMessaging(() => getMessaging()), provideStorage(() => getStorage())
   ],
 };
