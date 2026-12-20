@@ -48,3 +48,8 @@ Waiting for authentication...
 +  Success! Logged in as purduetom90@gmail.com
 
 ```
+
+### Next Step to perform:
+
+- Create an App Hosting backend
+  https://firebase.google.com/codelabs/firebase-web#5

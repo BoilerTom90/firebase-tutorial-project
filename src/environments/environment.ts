@@ -1,12 +1,11 @@
 export const environment = {
   firebase: {
-    apiKey: 'API_KEY',
-    authDomain: 'PROJECT_ID.firebaseapp.com',
-    databaseURL: 'https://PROJECT_ID.firebaseio.com',
-    projectId: 'PROJECT_ID',
-    storageBucket: 'PROJECT_ID.appspot.com',
-    messagingSenderId: 'SENDER_ID',
-    appId: 'APP_ID',
-    measurementId: 'G-MEASUREMENT_ID',
+    apiKey: 'AIzaSyDoVtXw8SQdbzgVPZlj2WDN2r_DwjSqAmI',
+    authDomain: 'codelab-tutorial-a7aff.firebaseapp.com',
+    projectId: 'codelab-tutorial-a7aff',
+    storageBucket: 'codelab-tutorial-a7aff.firebasestorage.app',
+    messagingSenderId: '509321859824',
+    appId: '1:509321859824:web:38b614be79187a899a2835',
+    measurementId: 'G-LSRRLCJM1V',
   },
 };
