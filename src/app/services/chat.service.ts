@@ -117,6 +117,7 @@ export class ChatService {
 
     if (this.currentUser === null) {
       console.log('addMessage requires a signed-in user');
+      alert('not signed in');
       return;
     }
 
@@ -135,9 +136,12 @@ export class ChatService {
         collection(this.firestore, 'messages'),
         message,
       );
+      // After await addDoc(...), before return newMessageRef:
+      alert('Message saved: ' + newMessageRef.id);
       return newMessageRef;
     } catch (error) {
       console.error('Error writing new message to Firebase Database', error);
+      alert('Message save error: ' + error);
       return;
     }
   };
