@@ -117,7 +117,6 @@ export class ChatService {
 
     if (this.currentUser === null) {
       console.log('addMessage requires a signed-in user');
-      alert('not signed in');
       return;
     }
 
@@ -137,11 +136,9 @@ export class ChatService {
         message,
       );
       // After await addDoc(...), before return newMessageRef:
-      alert('Message saved: ' + newMessageRef.id);
       return newMessageRef;
     } catch (error) {
       console.error('Error writing new message to Firebase Database', error);
-      alert('Message save error: ' + error);
       return;
     }
   };
@@ -153,7 +150,15 @@ export class ChatService {
 
   // Loads chat messages history and listens for upcoming ones.
   loadMessages = () => {
-    return null as unknown;
+    // Create the query to load the last 12 messages and listen for new ones.
+    const recentMessagesQuery = query(
+      collection(this.firestore, 'messages'),
+      orderBy('timestamp', 'desc'),
+      limit(12),
+    );
+    console.log('➡️loadMessages Query', { recentMessagesQuery });
+    // Start listening to the query.
+    return collectionData(recentMessagesQuery);
   };
 
   // Saves a new message containing an image in Firebase.
