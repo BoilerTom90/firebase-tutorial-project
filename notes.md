@@ -51,5 +51,5 @@ Waiting for authentication...
 
 ### Next Step to perform:
 
-- Create an App Hosting backend
-  https://firebase.google.com/codelabs/firebase-web#5
+- Add AI Features
+- https://firebase.google.com/codelabs/firebase-web#10

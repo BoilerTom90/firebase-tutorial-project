@@ -2,6 +2,8 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.4.
 
+The application now uses Angular 22. Use Node.js 22.22.3+, 24.15.0+, or 26.x; see the [Angular version compatibility table](https://angular.dev/reference/versions) for supported versions.
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.

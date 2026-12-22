@@ -1,8 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DocumentData } from '@angular/fire/firestore';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { ChatService } from 'src/app/services/chat.service';
 
 @Component({
@@ -10,11 +10,14 @@ import { ChatService } from 'src/app/services/chat.service';
   templateUrl: './chat-page.component.html',
   styleUrls: ['./chat-page.component.css'],
   standalone: true,
-  imports: [AsyncPipe, FormsModule]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AsyncPipe, FormsModule],
 })
 export class ChatPageComponent {
   chatService = inject(ChatService);
-  messages$ = this.chatService.loadMessages() as Observable<DocumentData[]>;
+  messages$ = (
+    this.chatService.loadMessages() as Observable<DocumentData[]>
+  ).pipe(tap((messages) => console.log('xxxx', { messages })));
   user$ = this.chatService.user$;
   text = '';
 

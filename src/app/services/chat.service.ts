@@ -56,6 +56,13 @@ type ChatMessage = {
   imageUrl?: string;
 };
 
+type FirestoreTimestamp =
+  | Timestamp
+  | Date
+  | { seconds: number; nanoseconds?: number }
+  | null
+  | undefined;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -158,7 +165,19 @@ export class ChatService {
     );
     console.log('➡️loadMessages Query', { recentMessagesQuery });
     // Start listening to the query.
-    return collectionData(recentMessagesQuery);
+    return collectionData(recentMessagesQuery, { idField: 'id' }).pipe(
+      map((messages) => {
+        console.log('messages', { messages });
+        return messages
+          .filter((message) => message['timestamp'] !== null)
+          .map((message) => {
+            return {
+              ...message,
+              timestamp: this.toJsDate(message['timestamp']),
+            };
+          });
+      }),
+    );
   };
 
   // Saves a new message containing an image in Firebase.
@@ -184,4 +203,13 @@ export class ChatService {
   requestNotificationsPermissions = async () => {};
 
   saveMessagingDeviceToken = async () => {};
+
+  private toJsDate(value: FirestoreTimestamp): Date | null {
+    if (!value) return null;
+    if (value instanceof Date) return value;
+    if (typeof (value as Timestamp).toDate === 'function') {
+      return (value as Timestamp).toDate();
+    }
+    return new Timestamp(value.seconds, value.nanoseconds ?? 0).toDate();
+  }
 }
